@@ -476,41 +476,95 @@
             color: var(--text-mute);
         }
 
-        .data-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
+        .ficha {
             margin-top: 1.5rem;
-        }
-
-        .data-card {
-            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem 1.25rem;
-            transition: all 0.4s ease;
+            border-radius: 12px;
+            background: var(--bg-card);
+            overflow: hidden;
         }
 
-        .data-card:hover {
-            border-color: rgba(160, 160, 255, 0.2);
-            background: rgba(255, 255, 255, 0.03);
+        .ficha-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.4s ease;
         }
 
-        .data-label {
+        .ficha-row:last-child {
+            border-bottom: none;
+        }
+
+        .ficha-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .ficha-label {
             font-family: var(--font-mono);
             font-size: 0.62rem;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--text-mute);
-            margin-bottom: 0.6rem;
+            flex: none;
         }
 
-        .data-value {
+        .ficha-value {
             font-family: var(--font-serif);
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             font-weight: 300;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+        }
+
+        .ficha-value small {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            color: var(--text-mute);
+            margin-top: 0.3rem;
+        }
+
+        .links-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 0.65rem 1.3rem;
+            transition: all 0.4s ease;
+        }
+
+        .link-pill:hover {
+            color: #fff;
+            border-color: rgba(160, 160, 255, 0.35);
+            background: rgba(160, 160, 255, 0.06);
+        }
+
+        .source-note {
+            color: var(--text-mute);
+            font-size: 0.68rem;
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+            margin-top: 0.9rem;
         }
 
         /* === HABILIDADES === */
@@ -562,6 +616,14 @@
             font-size: 0.65rem;
             color: var(--text-mute);
             letter-spacing: 0.08em;
+        }
+
+        .module-name {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            font-weight: 300;
+            line-height: 1.65;
+            letter-spacing: 0.02em;
         }
 
         .skill-bar {
@@ -636,10 +698,6 @@
 
         /* === RESPONSIVE === */
         @media (max-width: 900px) {
-            .data-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
             .inst-card {
                 grid-template-columns: 1fr;
                 gap: 2rem;
@@ -683,12 +741,16 @@
                 height: 24px;
             }
 
-            .data-grid {
-                gap: 0.75rem;
+            .ficha-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 1.1rem 1.25rem;
             }
 
-            .data-card {
-                padding: 1.25rem 1rem;
+            .ficha-value {
+                text-align: left;
+                font-size: 1.15rem;
             }
         }
     </style>
@@ -719,7 +781,7 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="dot"></span>
-                Estudios · Apartado principal
+                Estudios · IESTP Julio César Tello
             </div>
 
             <h1>
@@ -727,19 +789,20 @@
                 Estudios
             </h1>
 
-            <p class="hero-role">Formación actual · Colegio 3D</p>
+            <p class="hero-role">Instituto de Lima Sur · Villa El Salvador</p>
 
             <div class="hero-line"></div>
 
             <p class="hero-description">
-                Apartado principal dedicado exclusivamente a mi formación actual:
-                dónde estudio, en qué ciclo voy y las habilidades que estoy
-                desarrollando, vistas desde Lima.
+                Estudio en el Instituto de Educación Superior Tecnológico Público
+                Julio César Tello, en Villa El Salvador. Formación técnica
+                presencial de 3 años (6 semestres), basada en competencias y
+                proyectos reales.
             </p>
 
             <div class="hero-buttons">
-                <a href="#institucion" class="btn btn-primary">Institución activa</a>
-                <a href="#habilidades" class="btn btn-secondary">Habilidades</a>
+                <a href="#institucion" class="btn btn-primary">El instituto</a>
+                <a href="#programa" class="btn btn-secondary">Mi programa</a>
                 <a href="portafolio.html" class="btn btn-secondary">← Portafolio</a>
             </div>
         </div>
@@ -755,42 +818,96 @@
         <div class="section-header reveal">
             <span class="section-tag">// institución</span>
             <h2 class="section-title">Dónde estudio hoy</h2>
-            <p class="section-subtitle">Segundo ciclo, en curso, sin pausas</p>
+            <p class="section-subtitle">Instituto público de Villa El Salvador</p>
             <div class="section-line"></div>
         </div>
 
         <div class="inst-card reveal">
             <div>
                 <span class="status-pill"><span class="dot"></span> Actualmente estudiando</span>
-                <h3>Colegio 3D</h3>
+                <h3>Julio César Tello</h3>
                 <p>
-                    Segundo ciclo · Sigo con corazón. Formación presencial en Lima,
-                    combinando base académica con proyectos propios de tecnología
-                    y diseño.
+                    Instituto de Educación Superior Tecnológico Público de Villa
+                    El Salvador, Lima Sur. Modelo educativo basado en competencias:
+                    aprender resolviendo problemas en contextos reales, con talleres
+                    y laboratorios.
                 </p>
             </div>
             <div class="inst-mark" aria-hidden="true">
-                <span class="mark-main">EDU</span>
-                <span class="mark-sub">ISO · 3D</span>
+                <span class="mark-main">JCT</span>
+                <span class="mark-sub">IESTP</span>
             </div>
         </div>
 
-        <div class="data-grid reveal">
-            <div class="data-card">
-                <div class="data-label">Ciclo</div>
-                <div class="data-value">2do</div>
+        <div class="ficha reveal">
+            <div class="ficha-row">
+                <span class="ficha-label">Programa</span>
+                <span class="ficha-value">Desarrollo de Sistemas de Información
+                    <small>Tres años · seis semestres</small>
+                </span>
             </div>
-            <div class="data-card">
-                <div class="data-label">Modalidad</div>
-                <div class="data-value">Presencial</div>
+            <div class="ficha-row">
+                <span class="ficha-label">Ciclo</span>
+                <span class="ficha-value">2do</span>
             </div>
-            <div class="data-card">
-                <div class="data-label">Ciudad</div>
-                <div class="data-value">Lima</div>
+            <div class="ficha-row">
+                <span class="ficha-label">Modalidad</span>
+                <span class="ficha-value">Presencial</span>
             </div>
-            <div class="data-card">
-                <div class="data-label">Estado</div>
-                <div class="data-value">En curso</div>
+            <div class="ficha-row">
+                <span class="ficha-label">Sede</span>
+                <span class="ficha-value">Villa El Salvador
+                    <small>Av. Bolívar N° 100, 3er Sector · Lima Sur</small>
+                </span>
+            </div>
+            <div class="ficha-row">
+                <span class="ficha-label">Título</span>
+                <span class="ficha-value">Profesional Técnico
+                    <small>a nombre de la nación</small>
+                </span>
+            </div>
+        </div>
+
+        <div class="links-row reveal">
+            <a class="link-pill" href="https://iestpjctello.edu.pe/" target="_blank" rel="noopener">Sitio oficial ↗</a>
+            <a class="link-pill" href="https://www.google.com/maps/search/?api=1&query=Instituto%20de%20Educaci%C3%B3n%20Superior%20Tecnol%C3%B3gico%20P%C3%BAblico%20Julio%20C%C3%A9sar%20Tello%20Villa%20El%20Salvador" target="_blank" rel="noopener">Cómo llegar ↗</a>
+            <a class="link-pill" href="mailto:info@iestpjctello.edu.pe">info@iestpjctello.edu.pe</a>
+        </div>
+        <p class="source-note reveal">Fuente: iestpjctello.edu.pe · Directorio de institutos públicos de Lima (DRELM)</p>
+    </section>
+
+    <!-- Programa -->
+    <section id="programa">
+        <div class="section-header reveal">
+            <span class="section-tag">// programa</span>
+            <h2 class="section-title">Desarrollo de Sistemas de Información</h2>
+            <p class="section-subtitle">Ruta formativa en tres módulos</p>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-top">
+                    <span class="skill-name"><span class="skill-glyph">◧</span> Módulo 1</span>
+                    <span class="skill-level">I – II</span>
+                </div>
+                <p class="module-name">Implementación de Sistemas de Información y Administración de Datos</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-top">
+                    <span class="skill-name"><span class="skill-glyph">✦</span> Módulo 2</span>
+                    <span class="skill-level">III – IV</span>
+                </div>
+                <p class="module-name">Desarrollo de Backend y Seguridad de la Información</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-top">
+                    <span class="skill-name"><span class="skill-glyph">⬣</span> Módulo 3</span>
+                    <span class="skill-level">V – VI</span>
+                </div>
+                <p class="module-name">Administración de Sistemas Empresariales</p>
             </div>
         </div>
     </section>
@@ -800,7 +917,7 @@
         <div class="section-header reveal">
             <span class="section-tag">// habilidades</span>
             <h2 class="section-title">Lo que estoy desarrollando</h2>
-            <p class="section-subtitle">Seis frentes que entreno cada semana</p>
+            <p class="section-subtitle">Competencias que entreno cada semana</p>
             <div class="section-line"></div>
         </div>
 
@@ -858,7 +975,7 @@
     <!-- Footer -->
     <footer>
         <a href="portafolio.html" class="back-link">← Volver al portafolio</a>
-        <p>© 2026 Daniel Oscoc Abad · Lima, Perú</p>
+        <p>© 2026 Daniel Oscoc Abad · Villa El Salvador, Lima</p>
     </footer>
 
     <script type="module">
