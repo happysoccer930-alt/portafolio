@@ -605,6 +605,71 @@
             transform: translateX(3px);
         }
 
+        /* === EN CONSTRUCCIÓN === */
+        .build-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .build-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .build-card:hover {
+            border-color: rgba(160, 160, 255, 0.2);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-3px);
+        }
+
+        .build-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .build-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .build-phase {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-mute);
+            flex: none;
+        }
+
+        .build-card p {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+            line-height: 1.65;
+            font-weight: 300;
+            min-height: 4.05em;
+        }
+
+        .build-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 1.2rem 0 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
+            color: var(--text-mute);
+        }
+
         /* === SKILLS === */
         .skills-container {
             display: grid;
@@ -970,36 +1035,186 @@
                 </div>
                 <a class="project-btn" href="quiz-full-stack.html">Preguntas &rarr;</a>
             </div>
+        </div>
+    </section>
 
-            <div class="project-card reveal">
-                <span class="project-status status-progress">● Fase 1 · En desarrollo</span>
-                <h3>Auditor IA</h3>
+    <!-- En construcción -->
+    <section id="construccion">
+        <div class="section-header reveal">
+            <span class="section-tag">// en construcción</span>
+            <h2 class="section-title">Lo que estoy haciendo</h2>
+            <p class="section-subtitle">Avance real de cada proyecto, sin humo</p>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="build-grid">
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Auditor IA</h3>
+                    <span class="build-phase">Fase 1</span>
+                </div>
                 <p>
                     IA integrada al sistema como defensor: audita código local, prioriza
-                    hallazgos de seguridad, calidad y arquitectura, y propone la corrección.
-                    El análisis estático no gasta tokens; la IA entra solo donde importa.
-                    Se distribuye como un único EXE para Windows.
+                    hallazgos y propone el fix. Un solo EXE para Windows.
                 </p>
-                <div class="tech-tags">
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">SQLite</span>
-                    <span class="tech-tag">IA local</span>
-                    <span class="tech-tag">EXE</span>
-                </div>
+                <div class="build-meta"><span>Avance</span><span>35%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 35%"></div></div>
             </div>
 
-            <div class="project-card reveal">
-                <span class="project-status status-progress">● En desarrollo</span>
-                <h3>Portafolio Personal</h3>
-                <p>
-                    Este mismo sitio. Diseñado para impactar, con animaciones fluidas 
-                    y estética nocturna que refleja mi identidad.
-                </p>
-                <div class="tech-tags">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">Design</span>
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Agente Lector</h3>
+                    <span class="build-phase">Fase 1</span>
                 </div>
+                <p>
+                    Primer agente del proyecto de defensa: lee alertas de seguridad,
+                    las normaliza y pide un veredicto a un modelo. Solo lectura.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>25%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 25%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>FrontKit</h3>
+                    <span class="build-phase">v1.4</span>
+                </div>
+                <p>
+                    Editor de diseño frontend tipo Figma, offline para Windows.
+                    Exporta PNG y HTML + CSS listo para usar.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 70%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Sistema Base</h3>
+                    <span class="build-phase">Beta</span>
+                </div>
+                <p>
+                    Plantilla de escritorio con Electron y React para sistemas
+                    administrativos: dashboard, CRUD, reportes y roles.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>60%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 60%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>IA Local para VS Code</h3>
+                    <span class="build-phase">v1.7</span>
+                </div>
+                <p>
+                    Autocompletado fantasma con modelo local, sin internet.
+                    Compatible con LM Studio, Ollama, Bionic y llama.cpp.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 85%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>SQL Studio</h3>
+                    <span class="build-phase">v0.3</span>
+                </div>
+                <p>
+                    Extensión de VS Code con autocompletado por esquema, generación
+                    de CRUD e IA para SQL Server y MySQL.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>65%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 65%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Plugins NetBeans</h3>
+                    <span class="build-phase">v1.7</span>
+                </div>
+                <p>
+                    Suite para NetBeans 31: temas, IA local offline, reproductor,
+                    generador de CRUD y gestor de plugins.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 80%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Research Team</h3>
+                    <span class="build-phase">v1.0</span>
+                </div>
+                <p>
+                    Extensión de Chrome que convierte el navegador en un equipo de
+                    agentes de OpenCode: busca fuentes y redacta informes citados.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 70%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Contabo Panel</h3>
+                    <span class="build-phase">Estable</span>
+                </div>
+                <p>
+                    Panel de escritorio para administrar el VPS de Contabo y n8n por
+                    SSH: métricas, contenedores, logs y reinicios.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 85%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>WhatsApp IA con n8n</h3>
+                    <span class="build-phase">Beta</span>
+                </div>
+                <p>
+                    Agente de IA para WhatsApp sobre n8n, listo para importar,
+                    conectar y adaptar a un número real.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>55%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 55%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>DeepSetk</h3>
+                    <span class="build-phase">Beta</span>
+                </div>
+                <p>
+                    Sistema personal de visión, metas y hábitos, con Gemini como
+                    asesor, arquitecto de planes y coach semanal.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>65%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 65%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Escudo</h3>
+                    <span class="build-phase">Estable</span>
+                </div>
+                <p>
+                    Diagnóstico de seguridad para Windows: revisa firewall, RDP, SMB
+                    y más, y entrega un plan de corrección.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 80%"></div></div>
+            </div>
+
+            <div class="build-card reveal">
+                <div class="build-top">
+                    <h3>Portafolio Personal</h3>
+                    <span class="build-phase">En vivo</span>
+                </div>
+                <p>
+                    Este mismo sitio: estética nocturna, escena 3D y una ficha
+                    siempre al día de lo que construyo.
+                </p>
+                <div class="build-meta"><span>Avance</span><span>90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="--level: 90%"></div></div>
             </div>
         </div>
     </section>
